@@ -1,54 +1,45 @@
-from game import mulai_game
+import random
 
-# Menyimpan hasil permainan selama program berjalan
-riwayat = []
+from utils import input_angka
 
-
-def lihat_skor():
-    print("\n=== RIWAYAT PERMAINAN ===")
-
-    if not riwayat:
-        print("Belum ada permainan.")
-        return
-
-    for nomor, hasil in enumerate(riwayat, start=1):
-        status = "Menang" if hasil["menang"] else "Kalah"
-        print(f"{nomor}. {hasil['tingkat']} - {status} ({hasil['percobaan']} percobaan)")
-
-    total_menang = sum(1 for hasil in riwayat if hasil["menang"])
-    print(f"\nTotal: {len(riwayat)} permainan, menang {total_menang}")
+# nama tingkat: (angka maksimum, jumlah kesempatan)
+TINGKAT = {
+    1: ("Mudah", 50, 10),
+    2: ("Sedang", 100, 7),
+    3: ("Sulit", 200, 6),
+}
 
 
-def main():
-    print("==============================")
-    print("       GAME TEBAK ANGKA")
-    print("==============================")
+def pilih_tingkat():
+    print("\nPilih tingkat kesulitan:")
+    for nomor, (nama, maksimum, kesempatan) in TINGKAT.items():
+        print(f"{nomor}. {nama} (angka 1-{maksimum}, {kesempatan} kesempatan)")
 
-    while True:
-        print("\n1. Mulai Permainan")
-        print("2. Lihat Riwayat")
-        print("3. Keluar")
+    pilihan = input_angka("Pilih tingkat (1/2/3): ", 1, 3)
+    return TINGKAT[pilihan]
 
-        pilihan = input("Pilih menu (1/2/3): ").strip()
 
-        if pilihan == "1":
-            while True:
-                hasil = mulai_game()
-                # hasil bisa None jika game.py masih versi lama
-                if hasil:
-                    riwayat.append(hasil)
+def mulai_game():
+    nama, maksimum, kesempatan = pilih_tingkat()
+    rahasia = random.randint(1, maksimum)
 
-                lagi = input("\nMain lagi? (y/n): ").strip().lower()
-                if lagi != "y":
-                    break
-        elif pilihan == "2":
-            lihat_skor()
-        elif pilihan == "3":
-            print("Terima kasih sudah bermain!")
-            break
+    print(f"\nTingkat {nama}. Tebak angka antara 1 dan {maksimum}.")
+    print(f"Kamu punya {kesempatan} kesempatan.")
+
+    percobaan = 0
+    while percobaan < kesempatan:
+        sisa = kesempatan - percobaan
+        tebakan = input_angka(f"\nTebakan (sisa {sisa} kesempatan): ", 1, maksimum)
+        percobaan += 1
+
+        if tebakan == rahasia:
+            print(f"\nSELAMAT! Kamu benar dalam {percobaan} percobaan.")
+            return {"tingkat": nama, "menang": True, "percobaan": percobaan}
+
+        if tebakan < rahasia:
+            print("Terlalu kecil!")
         else:
-            print("Pilihan tidak valid!")
+            print("Terlalu besar!")
 
-
-if __name__ == "__main__":
-    main()
+    print(f"\nKesempatan habis! Angka rahasianya adalah {rahasia}.")
+    return {"tingkat": nama, "menang": False, "percobaan": percobaan}
