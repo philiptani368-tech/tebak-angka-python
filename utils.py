@@ -1,19 +1,6 @@
-
-def input_angka(pesan, minimum=1, maksimum=100):
+def input_angka(pesan):
     while True:
-        teks = input(pesan).strip()
-
         try:
-            angka = int(teks)
-
+            return int(input(pesan))
         except ValueError:
-            print("Input tidak valid! Masukkan angka bulat.")
-            continue
-
-        if angka < minimum or angka > maksimum:
-            print(
-                f"Angka harus berada antara {minimum} dan {maksimum}."
-            )
-            continue
-
-        return angka
+            print("Input harus berupa angka!")
