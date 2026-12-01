@@ -1,30 +1,54 @@
-import random
-from utils import input_angka
+from game import mulai_game
+
+# Menyimpan hasil permainan selama program berjalan
+riwayat = []
 
 
-def mulai_game():
-    angka_rahasia = random.randint(1, 100)
-    percobaan = 0
+def lihat_skor():
+    print("\n=== RIWAYAT PERMAINAN ===")
 
-    print("\n=== GAME TEBAK ANGKA ===")
-    print("Saya telah memilih angka dari 1 sampai 100.")
-    print("Coba tebak angka tersebut!")
+    if not riwayat:
+        print("Belum ada permainan.")
+        return
+
+    for nomor, hasil in enumerate(riwayat, start=1):
+        status = "Menang" if hasil["menang"] else "Kalah"
+        print(f"{nomor}. {hasil['tingkat']} - {status} ({hasil['percobaan']} percobaan)")
+
+    total_menang = sum(1 for hasil in riwayat if hasil["menang"])
+    print(f"\nTotal: {len(riwayat)} permainan, menang {total_menang}")
+
+
+def main():
+    print("==============================")
+    print("       GAME TEBAK ANGKA")
+    print("==============================")
 
     while True:
-        tebakan = input_angka("\nMasukkan tebakan: ")
+        print("\n1. Mulai Permainan")
+        print("2. Lihat Riwayat")
+        print("3. Keluar")
 
-        if tebakan < 1 or tebakan > 100:
-            print("Masukkan angka antara 1 sampai 100!")
-            continue
+        pilihan = input("Pilih menu (1/2/3): ").strip()
 
-        percobaan += 1
+        if pilihan == "1":
+            while True:
+                hasil = mulai_game()
+                # hasil bisa None jika game.py masih versi lama
+                if hasil:
+                    riwayat.append(hasil)
 
-        if tebakan < angka_rahasia:
-            print("Terlalu kecil! Coba lagi.")
-        elif tebakan > angka_rahasia:
-            print("Terlalu besar! Coba lagi.")
-        else:
-            print("\nSELAMAT! Tebakan kamu benar!")
-            print("Angka rahasianya:", angka_rahasia)
-            print("Jumlah percobaan:", percobaan)
+                lagi = input("\nMain lagi? (y/n): ").strip().lower()
+                if lagi != "y":
+                    break
+        elif pilihan == "2":
+            lihat_skor()
+        elif pilihan == "3":
+            print("Terima kasih sudah bermain!")
             break
+        else:
+            print("Pilihan tidak valid!")
+
+
+if __name__ == "__main__":
+    main()
