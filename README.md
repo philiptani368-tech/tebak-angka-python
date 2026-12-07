@@ -75,9 +75,30 @@ Program menggunakan modul bawaan Python (`random`), sehingga tidak memerlukan in
 Jika tidak menggunakan Git, buka repository di GitHub, pilih **Code → Download ZIP**, lalu ekstrak file ZIP tersebut.
 
 ---
+## Panduan Menjalankan
 
-   ```
+Jalankan perintah berikut dari dalam folder repository:
 
-Jika tidak menggunakan Git, buka repository di GitHub, pilih **Code → Download ZIP**, lalu ekstrak file ZIP tersebut.
+```bash
+python main.py
+```
 
----
+Jika perangkat menggunakan perintah `python3`, jalankan:
+
+```bash
+python3 main.py
+```
+
+Menu utama akan ditampilkan di terminal:
+
+```text
+==============================
+ GAME TEBAK ANGKA
+==============================
+
+1. Mulai Permainan
+2. Lihat Riwayat
+3. Keluar
+```
+
+Pilih nomor menu sesuai tindakan yang ingin dilakukan.
