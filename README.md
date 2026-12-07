@@ -69,7 +69,13 @@ Program menggunakan modul bawaan Python (`random`), sehingga tidak memerlukan in
    Jika perintah `python` tidak tersedia, coba:
 
    ```bash
-   python3 --version
+    python3 --version
+   ```
+
+Jika tidak menggunakan Git, buka repository di GitHub, pilih **Code → Download ZIP**, lalu ekstrak file ZIP tersebut.
+
+---
+
    ```
 
 Jika tidak menggunakan Git, buka repository di GitHub, pilih **Code → Download ZIP**, lalu ekstrak file ZIP tersebut.
