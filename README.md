@@ -102,3 +102,25 @@ Menu utama akan ditampilkan di terminal:
 ```
 
 Pilih nomor menu sesuai tindakan yang ingin dilakukan.
+
+### Cara Bermain
+
+1. Pilih menu `1` untuk memulai permainan.
+2. Pilih tingkat kesulitan:
+   - `1` untuk Mudah.
+   - `2` untuk Sedang.
+   - `3` untuk Sulit.
+3. Masukkan tebakan berupa angka bulat sesuai rentang yang ditampilkan.
+4. Baca petunjuk dari program:
+   - `Terlalu kecil!` berarti angka tebakan lebih rendah dari angka rahasia.
+   - `Terlalu besar!` berarti angka tebakan lebih tinggi dari angka rahasia.
+5. Terus menebak sampai jawaban benar atau kesempatan habis.
+6. Setelah permainan selesai, masukkan `y` jika ingin bermain lagi atau masukkan jawaban lain untuk kembali ke menu utama.
+7. Pilih menu `2` untuk melihat riwayat permainan atau menu `3` untuk keluar.
+
+### Validasi Input
+
+Program memeriksa masukan pemain:
+- Jika masukan bukan bilangan bulat, program menampilkan pesan bahwa input tidak valid.
+- Jika angka di luar rentang yang ditentukan, program meminta pemain memasukkan angka dalam rentang yang benar.
+- Pemain dapat melanjutkan setelah memasukkan nilai yang valid.
