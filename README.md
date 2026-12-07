@@ -33,3 +33,45 @@ Fungsi utama program:
 - **Riwayat permainan:** menampilkan tingkat kesulitan, status menang/kalah, jumlah percobaan, total permainan, dan total kemenangan selama program berjalan.
 - **Menu utama:** mulai permainan, melihat riwayat, atau keluar.
 - **Main kembali:** pemain dapat memilih untuk mengulang permainan tanpa menjalankan program dari awal.
+
+---
+
+## Panduan Instalasi
+
+### Prasyarat
+
+- Python 3 sudah terpasang.
+- Git (opsional, jika ingin mengunduh repository menggunakan perintah clone).
+- Terminal atau Command Prompt.
+
+Program menggunakan modul bawaan Python (`random`), sehingga tidak memerlukan instalasi library tambahan melalui `pip`.
+
+### Langkah-langkah
+
+1. Clone repository:
+
+   ```bash
+   git clone https://github.com/philiptani368-tech/tebak-angka-python.git
+   ```
+
+2. Masuk ke folder proyek:
+
+   ```bash
+   cd tebak-angka-python
+   ```
+
+3. Periksa instalasi Python:
+
+   ```bash
+   python --version
+   ```
+
+   Jika perintah `python` tidak tersedia, coba:
+
+   ```bash
+   python3 --version
+   ```
+
+Jika tidak menggunakan Git, buka repository di GitHub, pilih **Code → Download ZIP**, lalu ekstrak file ZIP tersebut.
+
+---
